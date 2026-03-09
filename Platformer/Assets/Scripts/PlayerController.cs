@@ -1,25 +1,27 @@
 using UnityEngine;
-using TMPro;
+//using TMPro;
 using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    
+
     public float moveSpeed = 5f;
     public float jumpForce = 12f;
     
     private Rigidbody2D rb;
     private bool isGrounded = false;
 
-    private int score = 0;
-    private int health = 100;
+    //private int score = 0;
+    //private int health = 100;
 
-    public TextMeshProUGUI healthText;
-    public TextMeshProUGUI scoreText;
+    //public TextMeshProUGUI healthText;
+    //public TextMeshProUGUI scoreText;
     
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        UpdateUI();
+        //UpdateUI();
     }
     
     void Update()
@@ -42,10 +44,6 @@ public class PlayerController : MonoBehaviour
             isGrounded = true;
         }
 
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            TakeDamage(10);
-        }
     }
     
     void OnCollisionExit2D(Collision2D collision)
@@ -54,8 +52,13 @@ public class PlayerController : MonoBehaviour
         {
             isGrounded = false;
         }
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            GameManager.Instance.TakeDamage(10);
+        }
     }
 
+    /*
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Coin"))
@@ -78,16 +81,29 @@ public class PlayerController : MonoBehaviour
             GameOver();
         }
     }
+    */
 
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Coin"))
+        {
+            GameManager.Instance.AddScore(10);
+            Destroy(collision.gameObject);
+        }
+        
+    }
+
+    /*
     void UpdateUI()
     {
         healthText.text = "" + health;
         scoreText.text = "" + score;
     }
-
+    */
     void GameOver()
     {
-        PlayerPrefs.SetInt("FinalScore", score);
+        //PlayerPrefs.SetInt("FinalScore", score);
         SceneManager.LoadScene("GameOver");
     }
 }
