@@ -34,7 +34,10 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            AudioManager.Instance.PlaySoundEffect(AudioManager.Instance.jumpSound);
         }
+
+
     }
     
     void OnCollisionEnter2D(Collision2D collision)
@@ -89,7 +92,7 @@ public class PlayerController : MonoBehaviour
         if (collision.CompareTag("Coin"))
         {
             GameManager.Instance.AddScore(10);
-            Destroy(collision.gameObject);
+            CoinPoolManager.Instance.ReturnCoin(collision.gameObject);
         }
         
     }
@@ -103,7 +106,10 @@ public class PlayerController : MonoBehaviour
     */
     void GameOver()
     {
+        CoinPoolManager.Instance.ResetAllCoins();
         //PlayerPrefs.SetInt("FinalScore", score);
         SceneManager.LoadScene("GameOver");
     }
+
+
 }

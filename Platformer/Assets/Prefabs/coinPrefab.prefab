@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7098643392216561980}
   - component: {fileID: 2345657697985393869}
   m_Layer: 0
-  m_Name: Coin
+  m_Name: coinPrefab
   m_TagString: Coin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
