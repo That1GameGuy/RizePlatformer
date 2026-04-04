@@ -35,6 +35,10 @@ public class GameManager : MonoBehaviour
         score += points;
         onScoreChanged?.Invoke(score);
     }
+    public int GetScore()
+    {
+        return score;
+    }
     
     public void TakeDamage(int damage)
     {

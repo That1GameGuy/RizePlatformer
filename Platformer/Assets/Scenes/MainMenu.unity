@@ -531,6 +531,7 @@ GameObject:
   - component: {fileID: 415157219}
   - component: {fileID: 415157218}
   - component: {fileID: 415157217}
+  - component: {fileID: 415157220}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -701,6 +702,18 @@ MonoBehaviour:
   coinSound: {fileID: 8300000, guid: 26b3f640da5566940b886fd9411cdd42, type: 3}
   jumpSound: {fileID: 8300000, guid: 2e5b137c6c3648e4c80cf17eebf41447, type: 3}
   damageSound: {fileID: 8300000, guid: 76de11fe73c16e24e9e7e11e19b89776, type: 3}
+--- !u!114 &415157220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415157213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf1d7a1fe378924f84d3760735dce14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DatabaseManager
 --- !u!1 &519076234
 GameObject:
   m_ObjectHideFlags: 0

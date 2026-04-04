@@ -7,7 +7,14 @@ public class MenuManager : MonoBehaviour
     {
         SceneManager.LoadScene("GameScene");
     }
-    
+    public void LoadHighScoreScene()
+    {
+        SceneManager.LoadScene("HighScores");
+    }
+    public void LoadMenuScene()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
     public void QuitGame()
     {
         Application.Quit();
